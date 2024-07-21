@@ -1,58 +1,64 @@
-
-
+Instructions:
 https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
 
 
-tl;dr
+**tl;dr**
 
-$ Create an SSH key
-ssh-keygen -t ed25519 -C "your_email@example.com"
+1. Create an SSH key
 
-$ Add your SSH private key to the ssh-agent
-ssh-add ~/.ssh/id_ed25519
+`ssh-keygen -t ed25519 -C "your_email@example.com"`
 
-$ cat ~/.ssh/id_ed25519.pub
-% Then select and copy the contents of the id_ed25519.pub file
-% displayed in the terminal to your clipboard
+2. Add your SSH private key to the ssh-agent
 
-In github, go to Settings -> Access -> SSH and GPG keys -> Add SSH key
+`ssh-add ~/.ssh/id_ed25519`
 
+3. Select and copy the contents of the id_ed25519.pub file
 
-% The .git/config file should have these entries:
-% Example shown for the ccc repository
+`cat ~/.ssh/id_ed25519.pub`
 
+4. In GitHub, go to Settings -> Access -> SSH and GPG keys -> Add SSH key
+
+5. Git config file
+
+The .git/config file should have these entries (example shown for the ccc repository):
+
+```
 [remote "origin"]
         url = git@github.com:coconeuro/ccc.git
         fetch = +refs/heads/*:refs/remotes/origin/*
 [user]
         name = your_github_username
         email = your_email@example.com
+```
 
 
+**Solution for multiple Github Accounts, each with an SSH key**
 
-% If you have multiple Github Accounts, each with a SSH key
+1. Create an SSH key
 
-$ Create an SSH key
-ssh-keygen -t ed25519 -C "your_email@example.com"
-% Enter a filename of the form ~/.ssh/id_ed25519.github-profilename
-% where profilename is the name you give to this SSH key
+`ssh-keygen -t ed25519 -C "your_email@example.com"`
 
-$ Add your SSH private key to the ssh-agent
-ssh-add ~/.ssh/id_ed25519.github-profilename
+(Enter a filename of the form ~/.ssh/id_ed25519.github-profilename, where profilename is the name you give to this SSH key)
 
-% The .git/config file should have these entries:
-% Example shown for the ccc repository
+2. Add your SSH private key to the ssh-agent
 
+`ssh-add ~/.ssh/id_ed25519.github-profilename`
+
+3. The .git/config file should have these entries (example shown for the ccc repository):
+
+```
 [remote "origin"]
         url = git@github.com-profilename:coconeuro/ccc.git
         fetch = +refs/heads/*:refs/remotes/origin/*
+```
 
-% In your ~/.ssh/config
-% for each Profile, enter an entry of the form
+4. In your ~/.ssh/config, for each profile, enter an entry of the form:
 
-% GitHub: profilename
+```
+# GitHub: profilename
 Host github.com-profilename
         HostName github.com
         User git
         IdentityFile ~/.ssh/id_ed25519.github-profilename
         IdentitiesOnly yes
+```
