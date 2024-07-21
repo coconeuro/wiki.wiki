@@ -38,7 +38,7 @@ The .git/config file should have these entries (example shown for the ccc reposi
 
 `ssh-keygen -t ed25519 -C "your_email@example.com"`
 
-(Enter a filename of the form ~/.ssh/id_ed25519.github-profilename, where profilename is the name you give to this SSH key)
+(Enter a filename of the form ~/.ssh/id_ed25519.github-profilename, where profilename is an identifying name you give to this SSH key)
 
 2. Add your SSH private key to the ssh-agent
 
